@@ -14,3 +14,4 @@ Objetivos del proyecto
 Aplicar los conceptos teóricos vistos en clase en un sistema funcional.
 Diseñar un sistema de medición preciso basado en eventos digitales.
 Optimizar la respuesta del sistema mediante programación estructurada.
+Optimizar la respuesta del sistema mediante programación estructurada.
