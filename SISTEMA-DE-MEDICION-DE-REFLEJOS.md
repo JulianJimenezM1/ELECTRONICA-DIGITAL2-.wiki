@@ -1,4 +1,4 @@
-# 🧠 Sistema de Medición de Reflejos con ESP32
+* 
 
 ## 📌 Descripción
 
