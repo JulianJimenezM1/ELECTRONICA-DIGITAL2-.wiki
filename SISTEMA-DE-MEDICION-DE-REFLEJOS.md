@@ -3,6 +3,7 @@ El presente proyecto consiste en el diseño e implementación de un sistema digi
 
 El desarrollo integra conceptos fundamentales de la asignatura Electrónica Digital II, tales como el uso de interrupciones externas, la manipulación directa de registros y técnicas de acondicionamiento de señales.
 
+
 Características del sistema
 Implementación de interrupciones externas para detección inmediata del evento.
 Aplicación de técnica de antirrebote (debouncing) para garantizar lecturas confiables.
