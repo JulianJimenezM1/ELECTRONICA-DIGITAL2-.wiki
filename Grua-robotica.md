@@ -1,67 +1,84 @@
-Grúa Robótica con ESP32
-Descripción general
+# Grúa Robótica con ESP32
 
+## Descripción general
 El proyecto desarrolla una grúa robótica de escritorio con dos grados de libertad, controlada por un microcontrolador ESP32. El sistema permite al usuario interactuar directamente con la grúa mediante dispositivos analógicos, logrando movimientos suaves y proporcionales.
 
 Adicionalmente, se incorporan funciones automáticas activadas por eventos externos, lo que permite ejecutar tareas sin intervención continua del usuario.
 
-Objetivo
+---
 
+## Objetivo
 Implementar un sistema embebido capaz de:
 
-Integrar señales analógicas como entradas de control
-Manipular actuadores mediante señales PWM
-Gestionar eventos en tiempo real usando interrupciones
-Alternar entre modos de operación de manera eficiente
-Arquitectura del sistema
+- Integrar señales analógicas como entradas de control  
+- Manipular actuadores mediante señales PWM  
+- Gestionar eventos en tiempo real usando interrupciones  
+- Alternar entre modos de operación de manera eficiente  
 
-El sistema está compuesto por tres bloques principales:
+---
 
-Entradas
-Dispositivos analógicos para control de movimiento
-Pulsadores para activación de eventos
-Unidad de control
-ESP32 como núcleo del sistema
-Conversión de señales analógicas a digitales
-Procesamiento y toma de decisiones según el estado
-Salidas
-Servomotores para generar movimiento
-Indicadores visuales y sonoros para retroalimentación del usuario
-Funcionamiento
-Operación manual
+## Arquitectura del sistema
 
-El usuario controla directamente la posición de la grúa.
-Las señales de entrada son procesadas en tiempo real, permitiendo movimientos continuos y precisos.
+### Entradas
+- Dispositivos analógicos para control de movimiento  
+- Pulsadores para activación de eventos  
 
-Operación automática
+### Unidad de control
+- Microcontrolador ESP32  
+- Conversión de señales analógicas a digitales (ADC)  
+- Procesamiento y lógica de control  
 
-El sistema ejecuta acciones programadas cuando se detecta un evento externo.
+### Salidas
+- Servomotores para generación de movimiento  
+- Indicadores visuales y sonoros  
+
+---
+
+## Funcionamiento
+
+### Modo manual
+El usuario controla directamente la posición de la grúa mediante entradas analógicas.  
+El sistema procesa estas señales en tiempo real, generando respuestas inmediatas en los actuadores.
+
+### Modo automático
+El sistema ejecuta rutinas programadas cuando se activa un evento mediante pulsadores.
 
 Durante este modo:
 
-Se ignoran temporalmente las entradas manuales
-Se ejecuta una secuencia de movimientos definida
-Se informa al usuario mediante indicadores
+- Se deshabilita temporalmente el control manual  
+- Se ejecuta una secuencia de movimientos predefinida  
+- Se activa señalización para informar el estado del sistema  
 
-Al finalizar, el sistema retorna automáticamente al estado de control manual.
+Al finalizar la rutina, el sistema retorna automáticamente al modo manual.
 
-Implementación
+---
 
-El desarrollo se realizó empleando:
+## Implementación
 
-Conversión ADC para lectura de señales analógicas
-Generación de PWM para el control de servomotores
-Rutinas de interrupción para eventos externos
-Técnicas de filtrado como antirrebote por software
+El sistema fue desarrollado utilizando:
 
-La lógica del sistema se basa en una máquina de estados, permitiendo una transición clara entre modos de operación.
+- Conversión ADC para lectura de señales analógicas  
+- Generación de señales PWM para el control de servomotores  
+- Manejo de interrupciones para eventos externos  
+- Implementación de antirrebote por software  
 
-Resultados
+La lógica de control se basa en una máquina de estados que permite gestionar correctamente los diferentes modos de operación.
 
-Se logró un sistema:
+---
 
-Estable en su funcionamiento
-Capaz de responder en tiempo real
-Con transición fluida entre modos manual y automático
+## Resultados
 
-El comportamiento general demuestra una correcta integración entre hardware y software en un entorno embebido.
+El sistema desarrollado presenta:
+
+- Funcionamiento estable  
+- Respuesta en tiempo real  
+- Transiciones adecuadas entre modos de operación  
+
+Se logra una integración efectiva entre hardware y software en un sistema embebido de control.
+
+---
+
+## Archivos del proyecto
+
+```bash
+main.py
