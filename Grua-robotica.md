@@ -1,84 +1,71 @@
-# Grúa Robótica con ESP32
-
 ## Descripción general
-El proyecto desarrolla una grúa robótica de escritorio con dos grados de libertad, controlada por un microcontrolador ESP32. El sistema permite al usuario interactuar directamente con la grúa mediante dispositivos analógicos, logrando movimientos suaves y proporcionales.
 
-Adicionalmente, se incorporan funciones automáticas activadas por eventos externos, lo que permite ejecutar tareas sin intervención continua del usuario.
+Este proyecto consiste en el desarrollo de una grúa robótica de escritorio con dos grados de libertad, controlada mediante un microcontrolador ESP32. El sistema permite realizar movimientos controlados a partir de entradas analógicas, facilitando una interacción directa y precisa por parte del usuario.
 
----
+Además, se integran funciones automáticas que se activan mediante pulsadores, permitiendo ejecutar rutinas sin necesidad de control continuo.
 
 ## Objetivo
-Implementar un sistema embebido capaz de:
 
-- Integrar señales analógicas como entradas de control  
-- Manipular actuadores mediante señales PWM  
-- Gestionar eventos en tiempo real usando interrupciones  
-- Alternar entre modos de operación de manera eficiente  
+Desarrollar un sistema embebido que permita:
 
----
+- Utilizar señales analógicas para el control de movimiento  
+- Controlar actuadores mediante modulación por ancho de pulso (PWM)  
+- Implementar interrupciones para la gestión de eventos  
+- Alternar entre modos de operación manual y automático  
 
 ## Arquitectura del sistema
 
+El sistema se organiza en tres partes principales:
+
 ### Entradas
-- Dispositivos analógicos para control de movimiento  
-- Pulsadores para activación de eventos  
+- Elementos analógicos para el control de posición  
+- Pulsadores para la activación de funciones automáticas  
 
 ### Unidad de control
 - Microcontrolador ESP32  
-- Conversión de señales analógicas a digitales (ADC)  
-- Procesamiento y lógica de control  
+- Conversión de señales analógicas a digitales  
+- Procesamiento de datos y control del sistema  
 
 ### Salidas
-- Servomotores para generación de movimiento  
-- Indicadores visuales y sonoros  
-
----
+- Servomotores encargados del movimiento  
+- Indicadores visuales y sonoros para el estado del sistema  
 
 ## Funcionamiento
 
-### Modo manual
-El usuario controla directamente la posición de la grúa mediante entradas analógicas.  
-El sistema procesa estas señales en tiempo real, generando respuestas inmediatas en los actuadores.
+### Operación manual
 
-### Modo automático
-El sistema ejecuta rutinas programadas cuando se activa un evento mediante pulsadores.
+En este modo, el usuario controla directamente la grúa mediante las entradas analógicas.  
+El sistema procesa continuamente estas señales, permitiendo un control suave y en tiempo real de los movimientos.
 
-Durante este modo:
+### Operación automática
 
-- Se deshabilita temporalmente el control manual  
-- Se ejecuta una secuencia de movimientos predefinida  
-- Se activa señalización para informar el estado del sistema  
+Al activarse un evento mediante pulsadores, el sistema ejecuta una rutina predefinida.
 
-Al finalizar la rutina, el sistema retorna automáticamente al modo manual.
+Durante este proceso:
 
----
+- Se suspende el control manual  
+- Se realizan movimientos programados  
+- Se activa señalización para indicar el estado del sistema  
+
+Una vez finalizada la secuencia, el sistema retorna al modo manual.
 
 ## Implementación
 
-El sistema fue desarrollado utilizando:
+Para el desarrollo del sistema se utilizaron:
 
-- Conversión ADC para lectura de señales analógicas  
-- Generación de señales PWM para el control de servomotores  
-- Manejo de interrupciones para eventos externos  
-- Implementación de antirrebote por software  
+- Lectura de señales mediante ADC  
+- Generación de señales PWM para el control de servos  
+- Interrupciones para detectar eventos externos  
+- Antirrebote por software en los pulsadores  
 
-La lógica de control se basa en una máquina de estados que permite gestionar correctamente los diferentes modos de operación.
-
----
+El control general se basa en una máquina de estados que permite gestionar adecuadamente los diferentes modos de funcionamiento.
 
 ## Resultados
 
-El sistema desarrollado presenta:
+El sistema obtenido presenta:
 
 - Funcionamiento estable  
-- Respuesta en tiempo real  
-- Transiciones adecuadas entre modos de operación  
+- Respuesta adecuada en tiempo real  
+- Cambio correcto entre modos de operación  
 
-Se logra una integración efectiva entre hardware y software en un sistema embebido de control.
-
----
-
-## Archivos del proyecto
-
-```bash
-main.py
+Se logra una integración eficiente entre los componentes de hardware y la lógica de control implementada.
