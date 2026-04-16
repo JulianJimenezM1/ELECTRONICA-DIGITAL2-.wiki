@@ -1,71 +1,95 @@
-# SEGUIMIENTO 3 - Sistema avanzado de adquisición de señal ECG
+# Trabajo 3 - Sistema avanzado de adquisición y procesamiento de señal ECG
 
 ## 📄 Descripción general
 
-Este proyecto consiste en la implementación de un sistema de adquisición de señal biomédica utilizando un microcontrolador ESP32.
+En este proyecto se desarrolló un sistema de adquisición de señal biomédica basado en el microcontrolador ESP32, orientado al análisis de señales de electrocardiograma (ECG) en tiempo real.
 
-El sistema permite capturar una señal analógica proveniente de un sensor ECG, convertirla a formato digital mediante el ADC interno y aplicar diferentes técnicas de filtrado digital con el fin de mejorar la calidad de la señal.
+El sistema permite capturar una señal analógica proveniente de un sensor ECG, digitalizarla mediante el ADC interno del ESP32 y aplicar distintas técnicas de filtrado digital con el fin de mejorar su calidad y facilitar su interpretación.
+
+Adicionalmente, los datos pueden visualizarse en tiempo real y almacenarse para análisis posterior.
 
 ---
 
 ## 🎯 Objetivo
 
-Desarrollar un sistema capaz de adquirir, procesar y visualizar una señal biomédica en tiempo real, integrando conceptos como:
+Diseñar e implementar un sistema capaz de adquirir, procesar y analizar una señal ECG en tiempo real, integrando conceptos clave como:
 
-- Conversión analógica-digital (ADC)  
-- Frecuencia de muestreo  
-- Procesamiento digital de señales  
+- Conversión analógica-digital (ADC)
+- Frecuencia de muestreo
+- Uso de temporizadores hardware
+- Procesamiento digital básico de señales
 
 ---
 
 ## ⚙️ Metodología
 
-### 📥 Adquisición de señal
+### 📥 Adquisición de la señal
 
-Se utiliza el ADC del ESP32 configurado a 12 bits, lo que permite obtener valores digitales en un rango de 0 a 4095 a partir de la señal analógica del sensor ECG.
-
----
-
-### ⏱️ Frecuencia de muestreo
-
-Se implementa una frecuencia de muestreo de **200 Hz**, controlada mediante un Timer hardware, garantizando una adquisición periódica de la señal y cumpliendo con el criterio de Nyquist para señales biomédicas.
+La señal ECG es capturada a través de un sensor biomédico conectado al ESP32.  
+Se utiliza el ADC interno configurado a 12 bits, lo que permite obtener valores digitales en un rango de 0 a 4095, representando la señal analógica original.
 
 ---
 
-### 🧠 Filtrado digital
+### ⏱️ Control de muestreo
 
-Se implementan tres tipos de filtros digitales:
+La adquisición de datos se realiza mediante un **Timer hardware**, el cual garantiza una frecuencia de muestreo constante de aproximadamente **200 Hz**.
 
-- **Filtro de promedio móvil:** suaviza la señal reduciendo el ruido de alta frecuencia.  
-- **Filtro de mediana:** elimina valores atípicos o picos espurios.  
-- **Filtro exponencial (IIR):** realiza un suavizado progresivo combinando valores actuales y anteriores.  
-
-Los filtros pueden ser activados de manera individual o en cascada, permitiendo analizar su efecto sobre la señal.
+Esto permite una representación adecuada de la señal ECG y asegura el cumplimiento del criterio de Nyquist para este tipo de señales.
 
 ---
 
-### 🔄 Procesamiento
+### 🧠 Procesamiento y filtrado digital
 
-Los datos adquiridos son procesados en tiempo real. La señal puede ser filtrada según la configuración seleccionada por el usuario, permitiendo comparar la señal original con la señal procesada.
+Con el objetivo de mejorar la calidad de la señal, se implementaron tres técnicas de filtrado:
+
+- **Promedio móvil:** reduce variaciones rápidas y suaviza la señal.
+- **Mediana:** elimina picos de ruido o interferencias puntuales.
+- **Exponencial (IIR):** realiza un suavizado progresivo considerando valores previos.
+
+Los filtros pueden ser configurados por el usuario, permitiendo activarlos de forma individual o combinarlos en cascada para analizar su impacto en la señal.
+
+---
+
+### 🔄 Procesamiento en tiempo real
+
+Cada muestra adquirida es procesada inmediatamente después de su lectura.  
+El sistema permite observar la señal tanto en su forma original como filtrada, facilitando la comparación y evaluación del desempeño de los filtros.
+
+---
+
+### 💾 Almacenamiento de datos
+
+Los valores procesados se almacenan en un archivo `.txt` dentro de la memoria del ESP32, lo que permite realizar análisis posteriores en herramientas externas.
 
 ---
 
 ## 📊 Resultados
 
-Se logró obtener una señal ECG más limpia y estable gracias a la aplicación de los filtros digitales.
+Se obtuvo una mejora significativa en la calidad de la señal ECG al aplicar los filtros digitales, logrando una señal más estable y menos afectada por ruido.
 
-Además, fue posible identificar los picos correspondientes a los latidos del corazón mediante un sistema de detección basado en umbral.
+Además, mediante el uso de un umbral, se logró identificar de manera básica los picos correspondientes a los latidos del corazón, lo cual evidencia el correcto funcionamiento del sistema.
 
 ---
 
 ## 📌 Conclusiones
 
-El desarrollo de este proyecto permitió integrar conceptos fundamentales de electrónica digital y procesamiento de señales, logrando un sistema funcional de adquisición biomédica en tiempo real.
+El desarrollo de este proyecto permitió integrar de manera práctica conceptos fundamentales de la electrónica digital y el procesamiento de señales.
 
-Se evidenció la importancia del filtrado digital para mejorar la calidad de las señales y facilitar su análisis.
+Se comprobó la importancia de mantener una frecuencia de muestreo constante, así como el impacto positivo del filtrado digital en la calidad de las señales biomédicas.
+
+Finalmente, se logró implementar un sistema funcional, capaz de adquirir y procesar señales en tiempo real, lo cual representa una base sólida para aplicaciones más avanzadas en el área biomédica.
+
+---
+
+## 🚀 Posibles mejoras
+
+- Implementación de visualización gráfica directa en una interfaz externa  
+- Cálculo de frecuencia cardíaca (BPM) en tiempo real  
+- Mejora del algoritmo de detección de latidos  
+- Integración con plataformas IoT para monitoreo remoto  
 
 ---
 
 ## 📷 Evidencia
 
-Las imágenes del montaje, funcionamiento del sistema y resultados obtenidos se encuentran disponibles en el repositorio del proyecto.
+Las imágenes del montaje, pruebas realizadas y resultados obtenidos se encuentran disponibles en el repositorio del proyecto.esultados obtenidos se encuentran disponibles en el repositorio del proyecto.
