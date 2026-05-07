@@ -2,9 +2,9 @@
 
 ## Introducción
 
-DODGER es un videojuego desarrollado en MicroPython utilizando un ESP32 y una pantalla OLED SSD1306. El proyecto fue realizado con el objetivo de aplicar conceptos de electrónica digital y programación embebida, integrando periféricos, control en tiempo real y manejo de eventos.
+En este proyecto desarrollamos un videojuego llamado DODGER utilizando una ESP32 y una pantalla OLED SSD1306 programada en MicroPython.
 
-El jugador controla un personaje que debe esquivar obstáculos generados aleatoriamente mientras la dificultad aumenta progresivamente.
+La idea principal fue aplicar temas vistos en Electrónica Digital II como GPIO, comunicación I2C, PWM, debounce y máquinas de estado. El jugador controla un personaje que debe esquivar obstáculos que aparecen aleatoriamente mientras la dificultad aumenta poco a poco.
 
 ---
 
@@ -12,25 +12,25 @@ El jugador controla un personaje que debe esquivar obstáculos generados aleator
 
 ## Objetivo General
 
-Desarrollar un videojuego interactivo utilizando un ESP32, integrando control de entradas, comunicación I2C, señales PWM y lógica de estados.
+Desarrollar un videojuego interactivo usando una ESP32, integrando botones, pantalla OLED, buzzer y control en tiempo real.
 
 ---
 
 ## Objetivos Específicos
 
-- Implementar comunicación I2C con una pantalla OLED.
-- Utilizar PWM para generar sonidos con un buzzer.
+- Implementar comunicación I2C con la pantalla OLED.
+- Generar sonidos utilizando PWM y un buzzer.
 - Implementar lectura de botones con debounce.
 - Desarrollar una máquina de estados.
-- Generar obstáculos dinámicos.
-- Implementar detección de colisiones.
+- Generar obstáculos aleatorios.
+- Detectar colisiones entre el jugador y los obstáculos.
 - Aplicar programación no bloqueante.
 
 ---
 
 # Arquitectura del Sistema
 
-El sistema está compuesto por:
+Para el desarrollo del proyecto utilizamos:
 
 - ESP32
 - Pantalla OLED SSD1306
@@ -38,34 +38,36 @@ El sistema está compuesto por:
 - Buzzer
 - LED
 
-La interacción entre estos elementos permite ejecutar el videojuego y mostrar información en tiempo real.
+Todos los componentes trabajan juntos para ejecutar el juego y mostrar la información en tiempo real.
 
 ---
 
 # Descripción del Software
 
-El software fue desarrollado en MicroPython utilizando programación modular.
+El programa fue desarrollado en MicroPython y organizado por secciones para facilitar el funcionamiento del juego.
 
-El programa se divide en:
+El código incluye:
 
 - configuración de hardware
-- manejo de botones
+- lectura de botones
 - generación de obstáculos
-- control de disparos
+- manejo de disparos
 - detección de colisiones
 - renderizado gráfico
 - lógica principal del juego
 
-La estructura general se organizó utilizando una máquina de estados.
+Toda la lógica del sistema fue organizada mediante una máquina de estados.
 
 ---
 
 # Máquina de Estados
 
-- MENU → selección de modo
-- GAME → ejecución del juego
+Los estados implementados fueron:
+
+- MENU → selección del modo de juego
+- GAME → juego en ejecución
 - PAUSE → pausa temporal
-- GAME OVER → finalización de partida
+- GAME OVER → finalización de la partida
 
 ---
 
@@ -73,19 +75,19 @@ La estructura general se organizó utilizando una máquina de estados.
 
 ## Clásico
 
-La dificultad aumenta progresivamente mientras el jugador evita obstáculos.
+En este modo el jugador debe esquivar obstáculos mientras la dificultad aumenta progresivamente.
 
 ---
 
 ## Tiempo
 
-El jugador debe sobrevivir durante 60 segundos.
+El jugador debe sobrevivir durante 60 segundos para ganar la partida.
 
 ---
 
 ## Hardcore
 
-Incluye:
+Este modo incluye:
 
 - mayor velocidad
 - más obstáculos
@@ -95,13 +97,15 @@ Incluye:
 
 # Resultados
 
-Se logró desarrollar un videojuego funcional utilizando ESP32 y MicroPython.
+Logramos desarrollar un videojuego funcional utilizando ESP32 y MicroPython.
 
-El sistema integró correctamente:
+Durante el proyecto integramos correctamente:
 
 - entradas digitales
 - comunicación I2C
 - señales PWM
 - temporización en tiempo real
-- control mediante máquina de estados
-- renderizado gráfico en OLED
+- máquina de estados
+- gráficos en pantalla OLED
+
+Además, el juego funcionó de forma estable utilizando debounce y programación no bloqueante.
